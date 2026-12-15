@@ -1,0 +1,163 @@
+/* Fundo escuro que cobre a tela toda */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 1000;
+}
+
+/* Caixa branca centralizada */
+.modal-content {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 450px;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Cabeçalho com título e botão de fechar */
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.modal-title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.modal-close-btn {
+  background: transparent;
+  border: none;
+  font-size: 1.125rem;
+  color: #6b7280;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+}
+
+.modal-close-btn:hover {
+  background-color: #f3f4f6;
+  color: #111827;
+}
+
+/* Corpo e rodapé opcional para botões */
+.modal-body {
+  color: #4b5563;
+  line-height: 1.5;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+/* Botões de exemplo */
+.btn {
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: #1d4ed8;
+}
+
+.btn-secondary {
+  background-color: #ffffff;
+  color: #374151;
+  border: 1px solid #d1d5db;
+}
+
+.btn-secondary:hover {
+  background-color: #f3f4f6;
+}
+
+.modal-description {
+  margin-bottom: 16px;
+  color: #4b5563;
+}
+
+.client-data {
+  margin-bottom: 1.5rem;
+}
+
+.client-data p {
+  margin: 0 0 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+.client-data strong {
+  color: #111827;
+  font-weight: 700;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.modal-cancel-button,
+.modal-confirm-button {
+  border-radius: 4px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.2s;
+}
+
+.modal-cancel-button {
+  border: 1px solid #d1d5db;
+  background-color: transparent;
+  color: #374151;
+}
+
+.modal-cancel-button:hover {
+  background-color: #f3f4f6;
+}
+
+.modal-confirm-button {
+  border: none;
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.modal-confirm-button:hover {
+  background-color: #1d4ed8;
+}
+
+.client-data {
+  margin-bottom: 24px;
+}
+
+.client-data p {
+  margin: 0 0 8px;
+  overflow-wrap: anywhere;
+}
+
+.client-data strong {
+  color: #111827;
+  font-weight: 700;
+}
