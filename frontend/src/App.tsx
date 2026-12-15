@@ -29,7 +29,7 @@ export default function App() {
 
       <div className="clients-grid">
         <CreateClient getClients={getClients} />
-        <ShowClients clients={clients} />
+        <ShowClients clients={clients} getClients={getClients} />
       </div>
     </main>
   );

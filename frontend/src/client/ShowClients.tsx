@@ -1,15 +1,54 @@
 import { useState } from 'react';
 import type { Client } from './clientType';
+import { EditClientModal } from './EditClientModal';
+import './Modal.css';
 
 interface ClientsProps {
   clients: Client[];
+  getClients: () => Promise<Client[]>;
 }
 
-export default function ShowClients({ clients }: ClientsProps) {
+export default function ShowClients({ clients, getClients }: ClientsProps) {
   const [selectedClient, setSelectedClient] = useState<Client | null>(null);
+  const [open, setOpen] = useState(false);
+  const [nome, setNome] = useState('');
+  const [email, setEmail] = useState('');
+  const [telefone, setTelefone] = useState('');
 
   function handleUpdate(client: Client) {
     setSelectedClient(client);
+    setOpen(true);
+    setEmail(client.email);
+    setNome(client.nome);
+    setTelefone(client.telefone);
+  }
+
+  async function updateClient(client: Client) {
+    if (!selectedClient) {
+      return;
+    }
+
+    try {
+      const res = await fetch(`http://localhost:3001/clients/${client.id}`, {
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        method: 'PATCH',
+        body: JSON.stringify({
+          nome,
+          email,
+          telefone,
+        }),
+      });
+      if (!res.ok) {
+        throw new Error('Error ao atualizar');
+      }
+      setOpen(false);
+      getClients();
+      return res.json();
+    } catch (error) {
+      console.log(error);
+    }
   }
 
   return (
@@ -47,6 +86,64 @@ export default function ShowClients({ clients }: ClientsProps) {
           ))}
         </tbody>
       </table>
+      <EditClientModal
+        isOpen={open}
+        onClose={() => setOpen(false)}
+        title="Editar Cliente"
+      >
+        <div className="client-data">
+          {selectedClient && (
+            <>
+              <p>
+                <strong>Nome:</strong>{' '}
+                <input
+                  type="text"
+                  value={nome}
+                  onChange={(e) => setNome(e.currentTarget.value)}
+                />
+              </p>
+
+              <p>
+                <strong>E-mail:</strong>{' '}
+                <input
+                  type="text"
+                  value={email}
+                  onChange={(e) => setEmail(e.currentTarget.value)}
+                />
+              </p>
+
+              <p>
+                <strong>Telefone:</strong>{' '}
+                <input
+                  type="text"
+                  value={telefone}
+                  onChange={(e) => setTelefone(e.currentTarget.value)}
+                />
+              </p>
+            </>
+          )}
+        </div>
+
+        <div className="modal-actions">
+          <button
+            onClick={() => setOpen(false)}
+            className="modal-cancel-button"
+          >
+            Cancelar
+          </button>
+
+          <button
+            onClick={() => {
+              if (selectedClient) {
+                updateClient(selectedClient);
+              }
+            }}
+            className="modal-confirm-button"
+          >
+            Confirmar
+          </button>
+        </div>
+      </EditClientModal>
     </div>
   );
 }
