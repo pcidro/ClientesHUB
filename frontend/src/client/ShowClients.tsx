@@ -14,6 +14,8 @@ export default function ShowClients({ clients, getClients }: ClientsProps) {
   const [nome, setNome] = useState('');
   const [email, setEmail] = useState('');
   const [telefone, setTelefone] = useState('');
+  const [errorEdit, setErrorEdit] = useState('');
+  const [errorDelete, setErrorDelete] = useState('');
 
   function handleUpdate(client: Client) {
     setSelectedClient(client);
@@ -29,6 +31,7 @@ export default function ShowClients({ clients, getClients }: ClientsProps) {
     }
 
     try {
+      setErrorEdit('');
       const res = await fetch(`http://localhost:3001/clients/${client.id}`, {
         headers: {
           'Content-Type': 'application/json',
@@ -48,6 +51,23 @@ export default function ShowClients({ clients, getClients }: ClientsProps) {
       return res.json();
     } catch (error) {
       console.log(error);
+      setErrorEdit('Erro ao atualizar. Tente novamente!');
+    }
+  }
+
+  async function handleDelete(clientId: string) {
+    setErrorDelete('');
+    try {
+      const res = await fetch(`http://localhost:3001/clients/${clientId}`, {
+        method: 'DELETE',
+      });
+      if (!res.ok) {
+        throw new Error('Error to delete');
+      }
+      getClients();
+    } catch (error) {
+      console.log(error);
+      setErrorDelete('Erro ao deletar. Tente novamente!');
     }
   }
 
@@ -79,13 +99,19 @@ export default function ShowClients({ clients, getClients }: ClientsProps) {
                   >
                     Editar
                   </button>
-                  <button className="delete-button">Excluir</button>
+                  <button
+                    onClick={() => handleDelete(client.id)}
+                    className="delete-button"
+                  >
+                    Excluir
+                  </button>
                 </div>
               </td>
             </tr>
           ))}
         </tbody>
       </table>
+      {errorDelete ? errorDelete : ''}
       <EditClientModal
         isOpen={open}
         onClose={() => setOpen(false)}
@@ -94,6 +120,7 @@ export default function ShowClients({ clients, getClients }: ClientsProps) {
         <div className="client-data">
           {selectedClient && (
             <>
+              {errorEdit ? errorEdit : ''}
               <p>
                 <strong>Nome:</strong>{' '}
                 <input
